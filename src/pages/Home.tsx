@@ -286,7 +286,7 @@ function TwoWays() {
           <figcaption className="mt-4 font-display text-xl font-bold">Socks</figcaption>
         </figure>
         <figure className="min-w-0">
-          <pre className="overflow-x-auto rounded-[20px] bg-[#1d0b13] p-6 font-mono text-[0.8125rem] leading-relaxed text-[#ecdde2] shadow-float sm:text-sm">
+          <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] rounded-[20px] bg-[#1d0b13] p-6 font-mono text-[0.8125rem] leading-relaxed text-[#ecdde2] shadow-float sm:text-sm">
             <code>{MENU}</code>
           </pre>
           <figcaption className="mt-4 font-display text-xl font-bold">Socks Command Line</figcaption>
