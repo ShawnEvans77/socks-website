@@ -24,7 +24,7 @@ export function GetSocks({ className = '', children }: { className?: string; chi
   return (
     <div className={className}>
       <div className="flex flex-wrap gap-x-4 gap-y-3">
-        <button type="button" onClick={() => get('SocksSetup.exe')} className="btn btn-go min-h-16 px-7 text-xl">
+        <button type="button" onClick={() => get('SocksSetup.exe')} className="btn btn-go min-h-16 max-w-full px-5 text-lg whitespace-normal sm:px-7 sm:text-xl">
           <DownloadIcon />
           Download for Windows
         </button>

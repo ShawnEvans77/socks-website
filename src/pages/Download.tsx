@@ -144,7 +144,7 @@ function GetButton({ name, release, downloaded, onGet }: { name: AssetName; rele
   return (
     <div className="mt-8">
       {asset && <span className="sr-only">{megabytes(asset.size)}</span>}
-      <button type="button" onClick={onGet} className="btn btn-go min-h-16 px-7 text-xl">
+      <button type="button" onClick={onGet} className="btn btn-go min-h-16 max-w-full px-5 text-lg whitespace-normal sm:px-7 sm:text-xl">
         <DownloadIcon />
         Download {name}
       </button>

@@ -279,12 +279,12 @@ function TwoWays() {
         Socks ships with both a CLI and a desktop app! Both make the same timesheets, so just pick whichever you
         prefer. Nerdier people will like the CLI more.
       </p>
-      <div className="mt-12 grid items-start gap-8 lg:grid-cols-[1.15fr_1fr]">
-        <figure>
+      <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.15fr_1fr]">
+        <figure className="min-w-0">
           <Shot src="/shots/home.webp" alt="The Socks start page, with the pay period and the start button" />
           <figcaption className="mt-4 font-display text-xl font-bold">Socks</figcaption>
         </figure>
-        <figure>
+        <figure className="min-w-0">
           <pre className="overflow-x-auto rounded-[20px] bg-[#1d0b13] p-6 font-mono text-[0.8125rem] leading-relaxed text-[#ecdde2] shadow-float sm:text-sm">
             <code>{MENU}</code>
           </pre>
