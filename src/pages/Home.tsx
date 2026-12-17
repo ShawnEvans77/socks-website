@@ -199,7 +199,8 @@ const CASES = [
   { when: 'you have no changes in your hours?', then: <>Press <b>no</b> and you're done. Socks uses your saved schedule.</> },
   { when: 'you missed a day?', then: <>Click the day and press <b>Missed it</b>. Work two shifts that day? You can miss just one of them.</> },
   { when: 'you worked different hours?', then: <>Press <b>Different hours</b>, or type your hours on a day you're usually off.</> },
-  { when: 'the college was closed?', then: <>Nothing to do. Socks already knows the days off and leaves them off your timesheet.</> },
+  { when: 'the college was closed?', then: <>Nothing to do. Socks already ships with the college's closed days as days off and leaves them off your timesheet.</> },
+  { when: 'your office is closed on another day?', then: <>Add it under <b>Days off</b> before you make that pay period's timesheet, so Socks knows not to count it. It's best to set these up a few days ahead.</> },
 ]
 
 /** Three socks on a line, the way the app hangs them from its header. */
