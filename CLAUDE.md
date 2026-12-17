@@ -28,7 +28,7 @@ There is no test runner in this repo. `npm run build` is the type check.
 
 ## Hosting details
 
-- `index.html` uses `%SITE_URL%` placeholders for canonical and Open Graph links. A small plugin in `vite.config.ts` replaces them at build time with `SITE_URL`, else `https://$VERCEL_PROJECT_PRODUCTION_URL`, else `https://socks-website.vercel.app`.
+- `index.html` uses `%SITE_URL%` placeholders for canonical and Open Graph links. A small plugin in `vite.config.ts` replaces them at build time with `SITE_URL`, else `https://$VERCEL_PROJECT_PRODUCTION_URL`, else `https://socks-download.vercel.app`.
 - `vercel.json` rewrites every path to `index.html` (so `/download` works on refresh) and caches `/assets/*` for a year.
 
 ## Assets

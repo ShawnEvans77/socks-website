@@ -5,7 +5,7 @@ import { defineConfig, type Plugin } from 'vite'
 /** Link previews need full addresses. SITE_URL wins, then the Vercel production domain, then the default. */
 function siteUrl() {
   const set = process.env.SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
-  return (set || 'https://socks-website.vercel.app').replace(/\/$/, '')
+  return (set || 'https://socks-download.vercel.app').replace(/\/$/, '')
 }
 
 const site: Plugin = {
