@@ -32,20 +32,21 @@ function Hero() {
   const period = currentPeriod()
   return (
     <div className="overflow-x-clip">
-    <section className="mx-auto grid w-[min(1180px,100%-40px)] items-center gap-x-12 gap-y-6 pt-10 pb-16 lg:min-h-[calc(100dvh-72px)] lg:grid-cols-[1fr_1fr] lg:pt-0">
+    <section className="mx-auto grid w-[min(1180px,100%-40px)] items-center gap-x-12 gap-y-4 pt-4 pb-16 sm:gap-y-6 sm:pt-8 lg:min-h-[calc(100dvh-72px)] lg:grid-cols-[1fr_1fr] lg:pt-0">
       <div className="relative z-10 order-2 lg:order-1">
-        <h1 className="font-display text-[clamp(2.75rem,5.4vw,4.75rem)] leading-[1.02] font-extrabold tracking-[-0.03em]">
+        <h1 className="font-display text-[min(8.4vw,2.75rem)] lg:text-[clamp(2.75rem,5.4vw,4.75rem)] leading-[1.02] font-extrabold tracking-[-0.03em]">
           automatic timesheet generator
         </h1>
-        <p className="mt-6 max-w-[34rem] text-xl text-ink-2 sm:text-[1.375rem]">
+        <p className="mt-4 max-w-[34rem] text-lg leading-normal text-ink-2 sm:mt-6 sm:text-[1.375rem] sm:leading-[inherit]">
           socks is an app that automatically fills in Brooklyn College timesheets for part-time college assistants.
           what used to take minutes now takes seconds!
         </p>
-        <GetSocks className="mt-10">
-          <Link to="/download" className="btn min-h-16 px-6 text-lg">Other ways to get it</Link>
+        <GetSocks className="mt-6 sm:mt-10">
+          <Link to="/download" className="btn min-h-14 px-6 text-lg sm:min-h-16">Other ways to get it</Link>
         </GetSocks>
       </div>
-      <div className="order-1 mx-auto w-[min(72vw,560px)] lg:order-2 lg:w-[min(100%,560px)]">
+      {/* Takes the height the text and buttons leave free, so the download buttons fit on the first screen of a phone. */}
+      <div className="order-1 mx-auto w-[clamp(150px,100svh-470px,min(72vw,560px))] lg:order-2 lg:w-[min(100%,560px)]">
         <div className="logo">
           <Orbit ref={null} start={period?.start} />
           <Sock name="thick" className="logo-sock" />
