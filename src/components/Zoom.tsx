@@ -4,8 +4,9 @@ import { createPortal } from 'react-dom'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
-/** A screenshot in a window. It lifts under the pointer, and a click opens it full size. */
-export function Zoom({ src, alt, crop = false, className = '' }: { src: string; alt: string; crop?: boolean; className?: string }) {
+/** A screenshot in a window. It lifts under the pointer, and a click opens it full size.
+    `crop` is an aspect ratio class: the page shows the top of the picture in that shape, and the click shows all of it. */
+export function Zoom({ src, alt, crop = '', className = '' }: { src: string; alt: string; crop?: string; className?: string }) {
   const [open, setOpen] = useState(false)
   const id = useId()
 
@@ -27,7 +28,7 @@ export function Zoom({ src, alt, crop = false, className = '' }: { src: string; 
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`Show bigger: ${alt}`}
-        className={`group block w-full cursor-zoom-in overflow-hidden rounded-[20px] border-2 border-line bg-card shadow-float ${crop ? 'aspect-[16/10]' : ''} ${className}`}
+        className={`group block w-full cursor-zoom-in overflow-hidden rounded-[20px] border-2 border-line bg-card shadow-float ${crop} ${className}`}
         whileHover={{ y: -6, scale: 1.015 }}
         whileTap={{ scale: 0.99 }}
         transition={{ duration: 0.25, ease: EASE }}

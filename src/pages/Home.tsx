@@ -111,7 +111,7 @@ function Steps() {
                 <p className="mt-3 max-w-[30rem] text-lg text-ink-2">{step.text}</p>
               </div>
             </div>
-            <Zoom src={step.shot} alt={step.alt} crop />
+            <Zoom src={step.shot} alt={step.alt} crop="aspect-[16/10]" />
           </motion.li>
         ))}
       </ol>
@@ -259,20 +259,6 @@ function Cases() {
 
 /* ---------- The window and the command line. ---------- */
 
-const MENU = `  ══════════════════════════════════════
-  SOCKS
-  ══════════════════════════════════════
-  1  Make a timesheet
-  2  Employees, pay periods and days off
-  3  Open my timesheets folder
-  q  Quit
-
-  ▶ Type a number and press Enter: 1
-
-  ✔  34 hours  (week 1: 17, week 2: 17)
-  ✔  Saved  →  Ada_Lovelace_Timesheet_24_2027.pdf
-  ℹ  Timesheet is due on 01/25/2027. You will be paid on 02/18/2027.`
-
 function TwoWays() {
   return (
     <section className="mx-auto w-[min(1180px,100%-40px)] py-16">
@@ -287,9 +273,12 @@ function TwoWays() {
           <figcaption className="mt-4 font-display text-xl font-bold">Socks</figcaption>
         </figure>
         <figure className="min-w-0">
-          <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] rounded-[20px] bg-[#1d0b13] p-6 font-mono text-[0.8125rem] leading-relaxed text-[#ecdde2] shadow-float sm:text-sm">
-            <code>{MENU}</code>
-          </pre>
+          {/* As tall as the app window beside it, and the cut falls in the gap under "Work Days". */}
+          <Zoom
+            src="/shots/cli-timesheet.webp"
+            alt="Socks Command Line making a timesheet: it asks for a name, finds the pay period, and saves the PDF"
+            crop="aspect-[1.294]"
+          />
           <figcaption className="mt-4 font-display text-xl font-bold">Socks Command Line</figcaption>
         </figure>
       </div>
