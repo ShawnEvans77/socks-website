@@ -14,7 +14,6 @@ const EASE = [0.22, 1, 0.36, 1] as const
 export function Home() {
   return (
     <>
-      <title>Socks</title>
       <Hero />
       {/* Above the hero, so its big outer ring runs on behind them instead of being cut off. */}
       <div className="relative z-10">
@@ -36,33 +35,23 @@ function Hero() {
     <section className="mx-auto grid w-[min(1180px,100%-40px)] items-center gap-x-12 gap-y-4 pt-4 pb-16 sm:gap-y-6 sm:pt-8 lg:min-h-[calc(100dvh-72px)] lg:grid-cols-[1fr_1fr] lg:pt-0">
       <div className="relative z-10 order-2 lg:order-1">
         <h1 className="font-display text-[min(8.4vw,2.75rem)] lg:text-[clamp(2.75rem,5.4vw,4.75rem)] leading-[1.02] font-extrabold tracking-[-0.03em]">
-          Automatic timesheet generator
+          automatic timesheet generator
         </h1>
         <p className="mt-4 max-w-[34rem] text-lg leading-normal text-ink-2 sm:mt-6 sm:text-[1.375rem] sm:leading-[inherit]">
-          Socks is an app that automatically fills in Brooklyn College timesheets for part-time college assistants.
-          What used to take minutes now takes seconds!
+          socks is an app that automatically fills in Brooklyn College timesheets for part-time college assistants.
+          what used to take minutes now takes seconds!
         </p>
         <GetSocks className="mt-6 sm:mt-10">
           <Link to="/download" className="btn min-h-14 px-6 text-lg sm:min-h-16">Other ways to get it</Link>
         </GetSocks>
       </div>
       {/* Takes the height the text and buttons leave free, so the download buttons fit on the first screen of a phone. */}
-      <div className="order-1 mx-auto w-[clamp(150px,100svh-470px,min(72vw,560px))] lg:order-2 lg:col-start-2 lg:row-start-1 lg:w-[min(100%,560px)]">
+      <div className="order-1 mx-auto w-[clamp(150px,100svh-470px,min(72vw,560px))] lg:order-2 lg:w-[min(100%,560px)]">
         <div className="logo">
           <Orbit ref={null} start={period?.start} />
           <Sock name="thick" className="logo-sock" />
           <p className="logo-word" aria-hidden="true">socks</p>
         </div>
-      </div>
-      {/* What all of it is for: a sheet Socks really filled in. It lies on the rings where there is room beside the text. */}
-      <div className="relative z-10 order-3 mx-auto mt-8 w-[min(100%,340px)] rotate-3 lg:col-start-2 lg:row-start-1 lg:top-[236px] lg:mt-0 lg:mr-0 lg:w-[190px]">
-        <Zoom
-          src="/shots/sheet.webp"
-          width={1100}
-          height={1424}
-          alt="A Brooklyn College timesheet filled in by Socks, with 27 hours over two weeks"
-          className="rounded-small! bg-white!"
-        />
       </div>
     </section>
     </div>
@@ -76,24 +65,25 @@ const STEPS = [
     title: 'Add yourself once',
     text: 'Type your name, EMPLID, hourly pay and department, then click the days you work and type your hours. You only ever do this once.',
     shot: '/shots/schedule.webp',
-    height: 1180,
     alt: 'Adding a weekly schedule in Socks',
   },
   {
     title: 'Answer one question',
     text: 'Did anything change? If you worked your usual hours, press no. If not, press yes and click the days that were different.',
     shot: '/shots/timesheet.webp',
-    height: 790,
     alt: 'Socks asking "Did anything change?"',
   },
   {
     title: 'Hand it in',
     text: 'Socks fills in the real timesheet PDF and tells you your hours for each week, when it is due and when you get paid.',
     shot: '/shots/result.webp',
-    height: 810,
     alt: 'A finished timesheet with 28 hours, its due date and payday',
   },
 ]
+
+function Shot({ src, alt }: { src: string; alt: string }) {
+  return <Zoom src={src} alt={alt} />
+}
 
 function Steps() {
   return (
@@ -121,7 +111,7 @@ function Steps() {
                 <p className="mt-3 max-w-[30rem] text-lg text-ink-2">{step.text}</p>
               </div>
             </div>
-            <Zoom src={step.shot} width={1280} height={step.height} alt={step.alt} crop="aspect-[16/10]" />
+            <Zoom src={step.shot} alt={step.alt} crop="aspect-[16/10]" />
           </motion.li>
         ))}
       </ol>
@@ -135,25 +125,22 @@ function TimeDemo() {
   const [times, setTimes] = useState<[string, string]>(['930', '2:15p'])
   const day = readDay([times[0], times[1], '', ''] as Times)
   const wrong = day.problems.find((problem) => !problem.empty)
-  const field = 'mt-2 block w-full min-h-[60px] rounded-panel border-2 bg-card px-4 font-display text-2xl font-semibold transition-colors duration-150 focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2'
-  const edge = (at: number) => (day.problems.some((p) => p.at === at && !p.empty) ? 'border-[var(--error)]' : 'border-edge focus:border-maroon')
+  const field = 'mt-2 block w-full min-h-[60px] rounded-m border-2 bg-card px-4 font-display text-2xl font-semibold transition-colors duration-150 focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2'
+  const edge = (at: number) => (day.problems.some((p) => p.at === at && !p.empty) ? 'border-[var(--error)]' : 'border-line focus:border-maroon')
   return (
     <section className="mx-auto w-[min(1180px,100%-40px)] py-16">
-      <div className="grid items-center gap-10 rounded-card bg-card p-6 sm:p-10 lg:grid-cols-[1fr_0.9fr] lg:p-14">
+      <div className="grid items-center gap-10 rounded-l bg-card p-6 sm:p-10 lg:grid-cols-[1fr_0.9fr] lg:p-14">
         <div>
-          <h2 className="text-[clamp(2rem,4.4vw,3.25rem)] font-extrabold tracking-[-0.025em]">Socks does the math</h2>
+          <h2 className="text-[clamp(2rem,4.4vw,3.25rem)] font-extrabold tracking-[-0.025em]">calculating your hours has never been easier!</h2>
           <p className="mt-4 max-w-[30rem] text-ink-2">
-            Type times the way you'd write them, such as 930, 2:15p or 2 PM. Socks works out the hours.
+            now, you won't have to worry about messing up your math!
           </p>
           <div className="mt-8 grid max-w-[30rem] grid-cols-2 gap-4">
             {(['Start time', 'End time'] as const).map((label, at) => (
               <label key={label} className="font-semibold">
                 {label}
                 <input
-                  name={at ? 'end' : 'start'}
                   value={times[at]}
-                  aria-invalid={day.problems.some((p) => p.at === at && !p.empty)}
-                  aria-describedby="hours-answer"
                   onChange={(event) => setTimes((old) => (at ? [old[0], event.target.value] : [event.target.value, old[1]]))}
                   className={`${field} ${edge(at)}`}
                   autoComplete="off"
@@ -163,9 +150,9 @@ function TimeDemo() {
             ))}
           </div>
         </div>
-        <div className="overflow-hidden rounded-card bg-maroon text-on-maroon shadow-[0_6px_0_var(--maroon-deep)]">
+        <div className="overflow-hidden rounded-l bg-maroon text-on-maroon shadow-[0_6px_0_var(--maroon-deep)]">
           <div className="knit h-[57px]" aria-hidden="true" />
-          <div id="hours-answer" className="relative min-h-[230px] p-8 sm:p-10" aria-live="polite">
+          <div className="relative min-h-[230px] p-8 sm:p-10" aria-live="polite">
             <AnimatePresence mode="popLayout" initial={false}>
               {wrong ? (
                 <motion.p
@@ -210,11 +197,11 @@ function TimeDemo() {
 /* ---------- Who it is for, and what each kind of pay period takes. ---------- */
 
 const CASES = [
-  { when: 'No changes in your hours?', then: <>Press <b>no</b> and you're done. Socks uses your saved schedule.</> },
-  { when: 'Missed a day?', then: <>Click the day and press <b>Missed it</b>. Work two shifts that day? You can miss just one of them.</> },
-  { when: 'Worked different hours?', then: <>Press <b>Different hours</b>, or type your hours on a day you're usually off.</> },
-  { when: 'Was the college closed?', then: <>Nothing to do. Socks already ships with the college's closed days as days off and leaves them off your timesheet.</> },
-  { when: 'Is your office closed on another day?', then: <>Add it under <b>Days off</b> before you make that pay period's timesheet, so Socks knows not to count it. It's best to set these up a few days ahead.</> },
+  { when: 'you have no changes in your hours?', then: <>Press <b>no</b> and you're done. Socks uses your saved schedule.</> },
+  { when: 'you missed a day?', then: <>Click the day and press <b>Missed it</b>. Work two shifts that day? You can miss just one of them.</> },
+  { when: 'you worked different hours?', then: <>Press <b>Different hours</b>, or type your hours on a day you're usually off.</> },
+  { when: 'the college was closed?', then: <>Nothing to do. Socks already ships with the college's closed days as days off and leaves them off your timesheet.</> },
+  { when: 'your office is closed on another day?', then: <>Add it under <b>Days off</b> before you make that pay period's timesheet, so Socks knows not to count it. It's best to set these up a few days ahead.</> },
 ]
 
 /** Three socks on a line, the way the app hangs them from its header. */
@@ -244,10 +231,10 @@ function Cases() {
       <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[0.85fr_1.15fr]">
         <div>
           <h2 className="text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold tracking-[-0.025em]">
-            Built with love for college assistants
+            built with love for college assistants
           </h2>
           <p className="mt-5 max-w-[28rem] text-xl text-ink-2">
-            If you work hourly at Brooklyn College and hand in a timesheet every two weeks, Socks is for you.
+            if you work hourly at Brooklyn College and hand in a timesheet every two weeks, socks is the application for you!
           </p>
           <Line />
         </div>
@@ -277,20 +264,18 @@ function TwoWays() {
     <section className="mx-auto w-[min(1180px,100%-40px)] py-16">
       <h2 className="text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold tracking-[-0.025em]">Window &amp; command line</h2>
       <p className="mt-5 max-w-[40rem] text-xl text-ink-2">
-        Socks comes as a desktop app and a command line program. Both make the same timesheets, so pick whichever you
-        prefer. Nerdier people will like the command line more.
+        Socks ships with both a CLI and a desktop app! Both make the same timesheets, so just pick whichever you
+        prefer. Nerdier people will like the CLI more.
       </p>
       <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.15fr_1fr]">
         <figure className="min-w-0">
-          <Zoom src="/shots/home.webp" width={1280} height={860} alt="The Socks start page, with the pay period and the start button" />
+          <Shot src="/shots/home.webp" alt="The Socks start page, with the pay period and the start button" />
           <figcaption className="mt-4 font-display text-xl font-bold">Socks</figcaption>
         </figure>
         <figure className="min-w-0">
           {/* As tall as the app window beside it, and the cut falls in the gap under "Work Days". */}
           <Zoom
             src="/shots/cli-timesheet.webp"
-            width={1648}
-            height={1760}
             alt="Socks Command Line making a timesheet: it asks for a name, finds the pay period, and saves the PDF"
             crop="aspect-[1.294]"
           />
@@ -305,15 +290,14 @@ function TwoWays() {
 
 function Yours() {
   const facts = [
-    { title: 'Set up in under five minutes', text: 'Download Socks, open it and add yourself. Your schedule is saved for every timesheet after that.' },
-    { title: 'It knows the pay period', text: 'No more looking at a bulletin board to see which pay period it is. Socks finds it for you.' },
-    { title: 'Update with one button', text: 'Socks tells you when a new version is out, and one button installs it.' },
-    { title: 'Private', text: 'Everything you type is saved on your computer. Socks only goes online to look for updates.' },
+    { title: 'easy-to-use', text: "This application is plug-and-play! Just download it, and you're good to go. Setup takes less than five minutes!" },
+    { title: 'auto pay period detection', text: 'No more looking at a bulletin board to remind yourself when the next pay period is. Socks handles that.' },
+    { title: 'auto updating', text: 'Updating is extremely easy! Socks tells you when an update has arrived, and with one button, you get it.' },
   ]
   return (
     <section className="mx-auto w-[min(1180px,100%-40px)] py-16">
       <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr]">
-        <Zoom src="/shots/gear.webp" width={1280} height={860} alt="Settings in Socks, with a new version ready to install" />
+        <Shot src="/shots/gear.webp" alt="The gear menu in Socks showing a new version ready to install" />
         <dl className="grid gap-8">
           {facts.map((fact) => (
             <div key={fact.title}>

@@ -11,8 +11,6 @@
   --card: light-dark(#fffafb, #341926);
   --quiet: light-dark(#f6eaee, #442433);
   --line: light-dark(#dfcad2, #573141);
-  /* The edge of something to type in or pick, at least 3:1 against the card. */
-  --edge: light-dark(#94727f, #a17e8c);
   --ink: light-dark(#2a151d, #ecdde2);
   --ink-2: light-dark(#654c55, #c2a4af);
   --maroon: light-dark(#8a2447, #832a49);
@@ -57,7 +55,6 @@
   --color-card: var(--card);
   --color-quiet: var(--quiet);
   --color-line: var(--line);
-  --color-edge: var(--edge);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-maroon: var(--maroon);
@@ -75,10 +72,9 @@
   --color-ledge: var(--ledge);
   --font-display: 'Bricolage Grotesque Variable', 'Bahnschrift', system-ui, sans-serif;
   --font-body: 'Figtree Variable', 'Segoe UI', system-ui, sans-serif;
-  /* Not l, m and s: Tailwind already uses rounded-l and rounded-s for one side of a box. */
-  --radius-card: 28px;
-  --radius-panel: 18px;
-  --radius-small: 12px;
+  --radius-l: 28px;
+  --radius-m: 18px;
+  --radius-s: 12px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
   --shadow-float: var(--float);

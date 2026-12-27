@@ -3,9 +3,7 @@ import { useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router'
 import { CheckIcon, CopyIcon, DownloadIcon, GitHubIcon } from '../components/Icons'
 import { Inline } from '../components/Inline'
-import { ShareLink } from '../components/ShareLink'
 import { Sock } from '../components/Sock'
-import { isWindows } from '../lib/device'
 import {
   REPO,
   changes,
@@ -27,6 +25,8 @@ const OPTIONS: { id: Choice; title: string; file?: AssetName; pick: string; yarn
   { id: 'zip', title: 'Portable folder', file: 'Socks.zip', pick: "For when you'd rather not install anything.", yarn: 1 },
   { id: 'code', title: 'From the code', pick: "For the nerds who want to read or change Socks. You'll need Python.", yarn: 3 },
 ]
+
+const isWindows = () => /Windows/i.test(navigator.userAgent)
 
 export function Download() {
   const state = useLatestRelease()
@@ -52,12 +52,9 @@ export function Download() {
       </p>
 
       {!isWindows() && (
-        <div className="mt-6 max-w-[44rem]">
-          <p className="rounded-panel bg-cream px-5 py-4 font-semibold text-gold-ink">
-            Socks runs on Windows. Send yourself this page, then open it on a Windows computer.
-          </p>
-          <ShareLink className="mt-5" />
-        </div>
+        <p className="mt-6 max-w-[44rem] rounded-m bg-cream px-5 py-4 font-semibold text-gold-ink">
+          Socks runs on Windows. Download it on a Windows computer, or run it from the code.
+        </p>
       )}
 
       <div className="mt-12 grid items-start gap-8 lg:grid-cols-[400px_1fr]">
@@ -66,20 +63,16 @@ export function Download() {
             const asset = option.file && release?.assets[option.file]
             const on = choice === option.id
             return (
-              <label
+              <button
                 key={option.id}
-                className={`group relative grid cursor-pointer grid-cols-[52px_1fr_auto] items-center gap-4 rounded-card border-2 p-5 text-left transition-[border-color,translate,box-shadow] duration-150 active:translate-y-0.5 has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-[var(--focus)] ${
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => setChoice(option.id)}
+                className={`group relative grid grid-cols-[52px_1fr_auto] items-center gap-4 rounded-l border-2 p-5 text-left transition-[border-color,translate,box-shadow] duration-150 active:translate-y-0.5 ${
                   on ? 'border-maroon bg-card shadow-[0_4px_0_var(--maroon-deep)]' : 'border-line bg-card/60 shadow-[0_4px_0_var(--ledge)] hover:border-[color-mix(in_oklab,var(--maroon-ink)_40%,var(--line))]'
                 }`}
               >
-                <input
-                  type="radio"
-                  name="copy"
-                  value={option.id}
-                  checked={on}
-                  onChange={() => setChoice(option.id)}
-                  className="sr-only"
-                />
                 <Sock
                   name={option.title}
                   yarn={option.yarn}
@@ -97,13 +90,13 @@ export function Download() {
                 </span>
                 <span
                   className={`grid size-8 place-items-center rounded-full border-2 transition-colors duration-150 ${
-                    on ? 'border-maroon bg-maroon text-on-maroon' : 'border-edge'
+                    on ? 'border-maroon bg-maroon text-on-maroon' : 'border-line'
                   }`}
                   aria-hidden="true"
                 >
                   {on && <CheckIcon width="1.1em" height="1.1em" strokeWidth={3} />}
                 </span>
-              </label>
+              </button>
             )
           })}
           <p className="mt-3 px-1 text-base text-ink-2">
@@ -119,7 +112,7 @@ export function Download() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.28, ease: EASE }}
-              className="rounded-card border-2 border-line bg-card p-6 sm:p-10"
+              className="rounded-l border-2 border-line bg-card p-6 sm:p-10"
             >
               {choice === 'setup' && <Setup release={release} downloaded={downloaded === 'SocksSetup.exe'} onGet={() => get('SocksSetup.exe')} />}
               {choice === 'zip' && <Zip release={release} downloaded={downloaded === 'Socks.zip'} onGet={() => get('Socks.zip')} />}
@@ -165,7 +158,7 @@ function GetButton({ name, release, downloaded, onGet }: { name: AssetName; rele
             className="overflow-hidden"
             role="status"
           >
-            <span className="mt-5 flex items-center gap-3 rounded-panel bg-cream px-4 py-3 font-semibold text-gold-ink">
+            <span className="mt-5 flex items-center gap-3 rounded-m bg-cream px-4 py-3 font-semibold text-gold-ink">
               <Sock name="gold" yarn={1} pattern={3} size={36} className="animate-[sock-land_900ms_both]" />
               <span>
                 {name} is downloading. When it's done, follow the steps below.{' '}
@@ -194,7 +187,7 @@ function StepItem({ children }: { children: ReactNode }) {
 /** A drawing of the blue box Windows shows for programs without a paid certificate, with the two places to press. */
 function Protected() {
   return (
-    <div aria-hidden="true" className="mt-4 w-full max-w-[26rem] overflow-hidden rounded-small bg-[#1f5fa8] p-5 text-white shadow-float">
+    <div aria-hidden="true" className="mt-4 w-full max-w-[26rem] overflow-hidden rounded-s bg-[#1f5fa8] p-5 text-white shadow-float">
       <p className="text-xl font-semibold">Windows protected your PC</p>
       <p className="mt-2 text-sm opacity-85">Microsoft Defender SmartScreen prevented an unrecognized app from starting.</p>
       <p className="mt-3 text-sm font-semibold underline decoration-gold decoration-2 underline-offset-4">More info</p>
@@ -240,7 +233,7 @@ function Zip({ release, downloaded, onGet }: { release: Release | null; download
 function Command({ text }: { text: string }) {
   const [copied, setCopied] = useState(false)
   return (
-    <div className="flex min-w-0 items-center gap-2 rounded-panel bg-[#1d0b13] py-2 pr-2 pl-5 font-mono text-[0.9375rem] text-[#ecdde2]">
+    <div className="flex min-w-0 items-center gap-2 rounded-m bg-[#1d0b13] py-2 pr-2 pl-5 font-mono text-[0.9375rem] text-[#ecdde2]">
       <code className="min-w-0 flex-1 overflow-x-auto py-2 whitespace-pre">{text}</code>
       <button
         type="button"
@@ -251,7 +244,7 @@ function Command({ text }: { text: string }) {
           })
         }}
         aria-label={copied ? 'Copied' : `Copy ${text}`}
-        className="grid size-11 flex-none place-items-center rounded-small transition-colors duration-150 hover:bg-white/10"
+        className="grid size-11 flex-none place-items-center rounded-s transition-colors duration-150 hover:bg-white/10"
       >
         {copied ? <CheckIcon className="text-gold" /> : <CopyIcon />}
       </button>
@@ -301,7 +294,7 @@ function WhatsNew({ release }: { release: Release }) {
       <div>
         <ul className="grid gap-3">
           {latest.items.map((item) => (
-            <li key={item} className="rounded-panel border-2 border-line bg-card px-5 py-4"><Inline text={item} /></li>
+            <li key={item} className="rounded-m border-2 border-line bg-card px-5 py-4"><Inline text={item} /></li>
           ))}
         </ul>
         {older.length > 0 && (
@@ -342,7 +335,7 @@ function Files() {
       </div>
       <dl className="grid gap-3 self-start">
         {rows.map(([what, where]) => (
-          <div key={what} className="grid gap-1 rounded-panel border-2 border-line bg-card px-5 py-4 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-6">
+          <div key={what} className="grid gap-1 rounded-m border-2 border-line bg-card px-5 py-4 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-6">
             <dt className="font-semibold">{what}</dt>
             <dd className="font-mono text-[0.9375rem] break-all text-ink-2">{where}</dd>
           </div>

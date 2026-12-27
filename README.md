@@ -14,13 +14,13 @@ npm run build
 
 `npm run build` puts the finished site in `dist`.
 
-The screenshots in `public/shots` come from `docs/screenshots` in the Socks repo. `sheet.webp` is a PDF that Socks made for its sample person, Ada Lovelace. The time box on the home page uses a copy of the app's `time.ts`, so keep the two the same.
+The screenshots in `public/shots` come from `docs/screenshots` in the Socks repo. The time box on the home page uses a copy of the app's `time.ts`, so keep the two the same.
 
 ## Hosting
 
-The site is set up for Vercel in `vercel.json`. The build writes the app three times: `index.html`, `download.html` for `/download`, and `404.html`, which Vercel serves with a 404 status for any other address. Files in `assets` are cached for a year.
+The site is set up for Vercel in `vercel.json`. Every page path goes to `index.html`, so `/download` works on refresh, and files in `assets` are cached for a year.
 
-Link previews use full addresses. The build takes them from `SITE_URL` if it is set, then from Vercel's production domain, and otherwise uses `https://socks-download.vercel.app`.
+Link previews use full addresses. The build takes them from `SITE_URL` if it is set, then from Vercel's production domain, and otherwise uses `https://socks-website.vercel.app`.
 
 ## Link preview picture
 
