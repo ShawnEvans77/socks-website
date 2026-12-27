@@ -122,7 +122,7 @@ function Steps() {
 /* ---------- The real time reader from the app, to try here. ---------- */
 
 function TimeDemo() {
-  const [times, setTimes] = useState<[string, string]>(['930', '2:15p'])
+  const [times, setTimes] = useState<[string, string]>(['9:30AM', '2:15PM'])
   const day = readDay([times[0], times[1], '', ''] as Times)
   const wrong = day.problems.find((problem) => !problem.empty)
   const field = 'mt-2 block w-full min-h-[60px] rounded-m border-2 bg-card px-4 font-display text-2xl font-semibold transition-colors duration-150 focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2'
