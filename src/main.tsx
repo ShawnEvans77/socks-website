@@ -6,6 +6,7 @@ import { Layout } from './components/Layout'
 import './index.css'
 import { Download } from './pages/Download'
 import { Home } from './pages/Home'
+import { NotFound } from './pages/NotFound'
 
 const router = createBrowserRouter([
   {
@@ -13,7 +14,7 @@ const router = createBrowserRouter([
     children: [
       { path: '/', element: <Home /> },
       { path: '/download', element: <Download /> },
-      { path: '*', element: <Home /> },
+      { path: '*', element: <NotFound /> },
     ],
   },
 ])

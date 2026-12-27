@@ -9,10 +9,10 @@ function Card() {
     <div className="relative flex h-[630px] w-[1200px] overflow-hidden bg-page text-ink [&_*]:animate-none!">
       <div className="z-10 flex w-[620px] flex-col justify-center pl-[72px]">
         <h1 className="font-display text-[88px] leading-[0.98] font-extrabold tracking-[-0.035em]">
-          automatic timesheet generator
+          Automatic timesheet generator
         </h1>
         <p className="mt-7 max-w-[470px] text-[28px] leading-snug text-ink-2">
-          for part-time college assistants at Brooklyn College
+          For part-time college assistants at Brooklyn College
         </p>
       </div>
       <div className="absolute top-[36px] right-[36px] w-[540px]">
