@@ -69,7 +69,7 @@ const STEPS = [
   },
   {
     title: 'answer ONE question',
-    text: "every time you make a timesheet, the app asks if your schedule was any different. if it wasn't, just click no. if it was, click yes and note the changes!",
+    text: "every time you make a timesheet, the app asks if your schedule was any different this time. if it wasn't, just click no. if it was, click yes and note the changes!",
     shot: '/shots/timesheet.webp',
     alt: 'Socks asking "Did anything change?"',
   },
