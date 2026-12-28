@@ -38,7 +38,7 @@ function Hero() {
           automatic timesheet generator
         </h1>
         <p className="mt-4 max-w-[34rem] text-lg leading-normal text-ink-2 sm:mt-6 sm:text-[1.375rem] sm:leading-[inherit]">
-          socks is an app that automatically fills in Brooklyn College timesheets for part-time college assistants.
+          socks is an app that automatically fills in brooklyn college timesheets for part-time college assistants.
           what used to take minutes now takes seconds!
         </p>
         <GetSocks className="mt-6 sm:mt-10">
@@ -62,20 +62,20 @@ function Hero() {
 
 const STEPS = [
   {
-    title: 'Add yourself once',
-    text: 'Type your name, EMPLID, hourly pay and department, then click the days you work and type your hours. You only ever do this once.',
+    title: 'add yourself!',
+    text: "first, type in your name, EMPLID, hourly pay and department, then, click the days you work and type your hours. that's all!",
     shot: '/shots/schedule.webp',
     alt: 'Adding a weekly schedule in Socks',
   },
   {
-    title: 'Answer one question',
-    text: 'Did anything change? If you worked your usual hours, press no. If not, press yes and click the days that were different.',
+    title: 'answer ONE question',
+    text: "every time you make a timesheet, the app asks if your schedule was any different. if it wasn't, just click no. if it was, click yes and note the changes!",
     shot: '/shots/timesheet.webp',
     alt: 'Socks asking "Did anything change?"',
   },
   {
-    title: 'Hand it in',
-    text: 'Socks fills in the real timesheet PDF and tells you your hours for each week, when it is due and when you get paid.',
+    title: 'profit cash money',
+    text: 'socks fills out your timesheet in SECONDS. you will find using this app lets you make your timesheet much, MUCH faster.',
     shot: '/shots/result.webp',
     alt: 'A finished timesheet with 28 hours, its due date and payday',
   },
@@ -133,10 +133,10 @@ function TimeDemo() {
         <div>
           <h2 className="text-[clamp(2rem,4.4vw,3.25rem)] font-extrabold tracking-[-0.025em]">calculating your hours has never been easier!</h2>
           <p className="mt-4 max-w-[30rem] text-ink-2">
-            now, you won't have to worry about messing up your math!
+            socks instantly adds up your hours for you. now, you won't have to worry about messing up your math!
           </p>
           <div className="mt-8 grid max-w-[30rem] grid-cols-2 gap-4">
-            {(['Start time', 'End time'] as const).map((label, at) => (
+            {(['start time', 'end time'] as const).map((label, at) => (
               <label key={label} className="font-semibold">
                 {label}
                 <input
@@ -197,11 +197,11 @@ function TimeDemo() {
 /* ---------- Who it is for, and what each kind of pay period takes. ---------- */
 
 const CASES = [
-  { when: 'you have no changes in your hours?', then: <>Press <b>no</b> and you're done. Socks uses your saved schedule.</> },
-  { when: 'you missed a day?', then: <>Click the day and press <b>Missed it</b>. Work two shifts that day? You can miss just one of them.</> },
-  { when: 'you worked different hours?', then: <>Press <b>Different hours</b>, or type your hours on a day you're usually off.</> },
-  { when: 'the college was closed?', then: <>Nothing to do. Socks already ships with the college's closed days as days off and leaves them off your timesheet.</> },
-  { when: 'your office is closed on another day?', then: <>Add it under <b>Days off</b> before you make that pay period's timesheet, so Socks knows not to count it. It's best to set these up a few days ahead.</> },
+  { when: 'you have no changes in your hours?', then: <>just press <b>no</b> and you're done! takes two seconds!</> },
+  { when: 'you missed a day?', then: <>just click the day and press <b>Missed it</b>!</> },
+  { when: 'you worked different hours?', then: <>just click the day and press <b>Different hours</b>!</> },
+  { when: 'the college was closed?', then: <>i ship the application so that it never counts days where the college is closed. ;)</> },
+  { when: 'your office is closed?', then: <>socks ships with a 'days off' tab, where you can automatically mark days you didn't work in advance! the app won't count hours for those days.</> },
 ]
 
 /** Three socks on a line, the way the app hangs them from its header. */
@@ -234,7 +234,7 @@ function Cases() {
             built with love for college assistants
           </h2>
           <p className="mt-5 max-w-[28rem] text-xl text-ink-2">
-            if you work hourly at Brooklyn College and hand in a timesheet every two weeks, socks is the application for you!
+            if you work as a college assistant at brooklyn college, socks is the application for you!
           </p>
           <Line />
         </div>
@@ -262,10 +262,10 @@ function Cases() {
 function TwoWays() {
   return (
     <section className="mx-auto w-[min(1180px,100%-40px)] py-16">
-      <h2 className="text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold tracking-[-0.025em]">Window &amp; command line</h2>
+      <h2 className="text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold tracking-[-0.025em]">desktop &amp; cli</h2>
       <p className="mt-5 max-w-[40rem] text-xl text-ink-2">
-        Socks ships with both a CLI and a desktop app! Both make the same timesheets, so just pick whichever you
-        prefer. Nerdier people will like the CLI more.
+        socks ships with both a cli and a desktop app! both make the same timesheets, so just pick whichever you
+        prefer. nerdier people will like the cli more.
       </p>
       <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.15fr_1fr]">
         <figure className="min-w-0">
