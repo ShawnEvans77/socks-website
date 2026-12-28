@@ -290,9 +290,9 @@ function TwoWays() {
 
 function Yours() {
   const facts = [
-    { title: 'easy-to-use', text: "This application is plug-and-play! Just download it, and you're good to go. Setup takes less than five minutes!" },
-    { title: 'auto pay period detection', text: 'No more looking at a bulletin board to remind yourself when the next pay period is. Socks handles that.' },
-    { title: 'auto updating', text: 'Updating is extremely easy! Socks tells you when an update has arrived, and with one button, you get it.' },
+    { title: 'easy-to-use', text: "this application is plug-and-play! just download it, and you're good to go. setup takes less than five minutes!" },
+    { title: 'auto pay period detection', text: 'no more looking at a bulletin board to remind yourself when the next pay period is!' },
+    { title: 'auto updating', text: 'updating is extremely easy! Socks tells you when an update has arrived, and with one button, you get it.' },
   ]
   return (
     <section className="mx-auto w-[min(1180px,100%-40px)] py-16">
