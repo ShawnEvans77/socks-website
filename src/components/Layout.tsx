@@ -55,7 +55,7 @@ function Header() {
           type="button"
           onClick={toggle}
           aria-label={dark ? 'Use light colors' : 'Use dark colors'}
-          className="grid size-12 place-items-center self-center rounded-full transition-colors duration-150 hover:bg-white/15 focus-visible:outline-white focus-visible:-outline-offset-4"
+          className="grid size-12 cursor-pointer place-items-center self-center rounded-full transition-colors duration-150 hover:bg-white/15 focus-visible:outline-white focus-visible:-outline-offset-4"
         >
           {dark ? <SunIcon /> : <MoonIcon />}
         </button>

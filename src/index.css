@@ -378,6 +378,11 @@ rect.gap {
   from {
     clip-path: inset(0 0 100%);
   }
+
+  /* Needed: inset() cannot blend into the default, none, so without this the page just snaps. */
+  to {
+    clip-path: inset(0);
+  }
 }
 
 @keyframes orbit {
